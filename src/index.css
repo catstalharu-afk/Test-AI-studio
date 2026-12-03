@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --ash-bg: #080a0f;
+    --ash-panel: #0d1017;
+    --ash-brass: #8b6b3d;
+    --ash-brass-light: #c49b5f;
+    --ash-text: #e7e2d5;
+    --ash-muted: #9b9588;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ash-bg);
+    color: var(--ash-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-vn {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom brass range slider for F9 DevPanel */
+input[type='range'].ash-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1b202c;
+  height: 6px;
+  border-radius: 3px;
+  border: 1px solid #3c3224;
+  outline: none;
+}
+
+input[type='range'].ash-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #c49b5f;
+  border: 1px solid #f5deb3;
+  cursor: pointer;
+}
+
+input[type='range'].ash-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #c49b5f;
+  border: 1px solid #f5deb3;
+  cursor: pointer;
+}
+
+/* Tier 9 (Thái Cổ) & +11..+15 Awakened subtle shimmer frames */
+@keyframes ash-rarity-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ash-rune-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ash-shimmer-tier9 {
+  position: relative;
+  border-color: #f472b6;
+  box-shadow: 0 0 16px rgba(244, 114, 182, 0.34), inset 0 0 12px rgba(253, 230, 138, 0.16);
+}
+
+.ash-shimmer-tier9::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background: linear-gradient(125deg, #f472b6, #fde68a, #c084fc, #fde68a, #f472b6) border-box;
+  background-size: 240% 240%;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: ash-rarity-shimmer 4.2s ease-in-out infinite;
+}
+
+.ash-awakened-shimmer {
+  box-shadow: 0 0 14px rgba(253, 230, 138, 0.28), inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.ash-spin-slow {
+  animation: ash-rune-spin 11s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-shimmer-tier9::after,
+  .ash-spin-slow {
+    animation: none;
+  }
+}
+

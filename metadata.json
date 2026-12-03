@@ -1,0 +1,6 @@
+{
+  "name": "Thành Sương Bạc — Kỷ Nguyên Tro Hơi",
+  "description": "Game 2D Action-Platformer RPG phong cách Ash-Steam (Hơi Nước Huyền Bí & Huyền Môn Đèn Lồng) — Gate 1.1: Khung vật lý nhảy bệ 1 chiều, Game Feel cốt lõi và Bảng Test F9.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

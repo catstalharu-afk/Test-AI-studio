@@ -1,0 +1,112 @@
+import { WeaponDef, WeaponType } from '../types/combat';
+
+export const WEAPON_ORDER: WeaponType[] = ['katana', 'greatsword', 'dualblades', 'spear'];
+
+export const WEAPONS: Record<WeaponType, WeaponDef> = {
+  katana: {
+    id: 'katana',
+    name: 'Trảm Quỷ Đao',
+    shortName: 'Trảm Quỷ Đao',
+    subtitle: 'Kiếm Đơn · Kiếm Ý (3 Ấn)',
+    reach: 80,
+    baseDamage: 24,
+    baseStagger: 18,
+    baseKnockback: 185,
+    staminaCost: 7,
+    speedMult: 1.0,
+    comboEndLockout: 0.26,
+    piercing: true,
+    accentColor: '#f59e0b',
+    mechanicSummary: 'Nhịp 3 & Né Hoàn Hảo tích Kiếm Ý; đủ 3 ấn phóng kiếm khí 190px (+40% DMG).',
+    steps: [
+      { damageMult: 1.0, staggerMult: 1.0, knockbackMult: 0.9, windup: 0.052, active: 0.085, recovery: 0.14, heavyHitstop: false, height: 48 },
+      { damageMult: 1.08, staggerMult: 1.05, knockbackMult: 0.95, windup: 0.048, active: 0.085, recovery: 0.145, heavyHitstop: false, height: 50 },
+      { damageMult: 1.32, staggerMult: 1.4, knockbackMult: 1.3, windup: 0.105, active: 0.105, recovery: 0.195, heavyHitstop: true, height: 58 },
+    ],
+    airSteps: [
+      { damageMult: 0.95, staggerMult: 0.95, knockbackMult: 0.85, windup: 0.05, active: 0.09, recovery: 0.14, heavyHitstop: false, height: 52 },
+      { damageMult: 1.15, staggerMult: 1.15, knockbackMult: 1.05, windup: 0.06, active: 0.1, recovery: 0.17, heavyHitstop: false, height: 56 },
+    ],
+  },
+
+  greatsword: {
+    id: 'greatsword',
+    name: 'Trấn Hồn Trọng Kiếm',
+    shortName: 'Trọng Kiếm',
+    subtitle: 'Đại Đao · Nứt Giáp',
+    reach: 112,
+    baseDamage: 24,
+    baseStagger: 20,
+    baseKnockback: 290,
+    staminaCost: 12,
+    speedMult: 0.8,
+    comboEndLockout: 0.36,
+    piercing: true,
+    accentColor: '#eab308',
+    mechanicSummary: 'Sát thương 1.45x, Stagger 1.8x; nhịp 3 & Bổ xuống gây Nứt Giáp (-20% DEF, +50% Stagger).',
+    steps: [
+      { damageMult: 1.45, staggerMult: 1.8, knockbackMult: 1.15, windup: 0.11, active: 0.11, recovery: 0.2, heavyHitstop: false, height: 60 },
+      { damageMult: 1.5, staggerMult: 1.85, knockbackMult: 1.2, windup: 0.105, active: 0.11, recovery: 0.2, heavyHitstop: false, height: 64 },
+      { damageMult: 1.8, staggerMult: 2.25, knockbackMult: 1.5, windup: 0.175, active: 0.13, recovery: 0.265, heavyHitstop: true, height: 70 },
+    ],
+    airSteps: [
+      { damageMult: 1.38, staggerMult: 1.65, knockbackMult: 1.1, windup: 0.1, active: 0.11, recovery: 0.19, heavyHitstop: false, height: 60 },
+      { damageMult: 1.55, staggerMult: 1.9, knockbackMult: 1.25, windup: 0.12, active: 0.12, recovery: 0.22, heavyHitstop: true, height: 64 },
+    ],
+  },
+
+  dualblades: {
+    id: 'dualblades',
+    name: 'Ám Ảnh Song Nhận',
+    shortName: 'Song Nhận',
+    subtitle: 'Song Đao · Huyết Bộc',
+    reach: 60,
+    baseDamage: 24,
+    baseStagger: 12,
+    baseKnockback: 115,
+    staminaCost: 5,
+    speedMult: 1.35,
+    comboEndLockout: 0.22,
+    piercing: true,
+    accentColor: '#ef4444',
+    mechanicSummary: 'Combo 4 nhịp siêu nhanh tích Chảy Máu (5 tầng); nhịp 4 & Bổ xuống kích nổ Huyết Bộc (+12 MP).',
+    steps: [
+      { damageMult: 0.65, staggerMult: 0.75, knockbackMult: 0.7, windup: 0.036, active: 0.065, recovery: 0.095, heavyHitstop: false, height: 46 },
+      { damageMult: 0.65, staggerMult: 0.75, knockbackMult: 0.7, windup: 0.034, active: 0.065, recovery: 0.095, heavyHitstop: false, height: 46 },
+      { damageMult: 0.72, staggerMult: 0.85, knockbackMult: 0.8, windup: 0.038, active: 0.07, recovery: 0.1, heavyHitstop: false, height: 48 },
+      { damageMult: 0.9, staggerMult: 1.1, knockbackMult: 1.05, windup: 0.08, active: 0.095, recovery: 0.145, heavyHitstop: true, height: 54 },
+    ],
+    airSteps: [
+      { damageMult: 0.65, staggerMult: 0.75, knockbackMult: 0.7, windup: 0.036, active: 0.07, recovery: 0.1, heavyHitstop: false, height: 48 },
+      { damageMult: 0.78, staggerMult: 0.9, knockbackMult: 0.9, windup: 0.042, active: 0.08, recovery: 0.125, heavyHitstop: false, height: 50 },
+    ],
+  },
+
+  spear: {
+    id: 'spear',
+    name: 'Cơ Giới Phán Thương',
+    shortName: 'Phán Thương',
+    subtitle: 'Trường Thương · Điểm Ngọt',
+    reach: 132,
+    baseDamage: 24,
+    baseStagger: 19,
+    baseKnockback: 210,
+    staminaCost: 8,
+    speedMult: 1.0,
+    comboEndLockout: 0.30,
+    piercing: true,
+    sweetSpotMinDist: 76,
+    sweetSpotDmgBonus: 0.25,
+    accentColor: '#fbbf24',
+    mechanicSummary: 'Đâm xuyên tầm 132px; đầu mũi giáo (>= 76px) kích hoạt Điểm Ngọt (+25% DMG, đẩy lùi mạnh).',
+    steps: [
+      { damageMult: 0.96, staggerMult: 1.0, knockbackMult: 1.0, windup: 0.058, active: 0.09, recovery: 0.145, heavyHitstop: false, height: 34 },
+      { damageMult: 1.06, staggerMult: 1.1, knockbackMult: 1.05, windup: 0.054, active: 0.095, recovery: 0.15, heavyHitstop: false, height: 36 },
+      { damageMult: 1.3, staggerMult: 1.4, knockbackMult: 1.35, windup: 0.11, active: 0.115, recovery: 0.2, heavyHitstop: true, height: 40 },
+    ],
+    airSteps: [
+      { damageMult: 0.96, staggerMult: 1.0, knockbackMult: 0.95, windup: 0.055, active: 0.09, recovery: 0.15, heavyHitstop: false, height: 36 },
+      { damageMult: 1.16, staggerMult: 1.2, knockbackMult: 1.15, windup: 0.065, active: 0.1, recovery: 0.175, heavyHitstop: false, height: 38 },
+    ],
+  },
+};
